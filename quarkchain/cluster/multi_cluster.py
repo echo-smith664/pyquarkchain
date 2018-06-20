@@ -1,5 +1,6 @@
 import argparse
 import cluster as cl
+from cluster import kill_child_processes
 import asyncio
 import random
 from devp2p.utils import colors, COLOR_END
@@ -86,5 +87,10 @@ if __name__ == '__main__':
     loop = asyncio.get_event_loop()
     try:
         loop.run_until_complete(main())
+    except KeyboardInterrupt:
+        try:
+            kill_child_processes(os.getpid())
+        except Exception:
+            pass
     finally:
         loop.close()
